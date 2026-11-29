@@ -1,30 +1,31 @@
 # KDF Tech — Free Developer Tools
 
-KDF Tech is an open-source collection of small, browser-based utilities for developers. The goal is to make common development tasks quick, transparent, and accessible without sending input data to a server.
+KDF Tech is an open-source collection of lightweight browser utilities. Tools are designed to process input locally in your browser without sending it to a KDF Tech server.
 
-## Available tools
+## Tools
 
-- **JSON Formatter & Validator** — format, minify, and validate JSON locally in your browser.
-
-## Privacy
-
-The current tools run entirely in your browser. Do not paste passwords, API keys, personal information, or other sensitive data into any online tool unless you have reviewed its code and understand how it handles data.
+- [JSON Formatter & Validator](tools/json-formatter/index.html) — format, minify, and validate JSON.
+- [URL Encoder & Decoder](tools/url-encoder/index.html) — encode and decode URL components.
+- [Base64 Converter](tools/base64-converter/index.html) — convert UTF-8 text to and from Base64.
+- [UUID Generator](tools/uuid-generator/index.html) — generate UUID v4 values with the browser crypto API.
+- [Password Generator](tools/password-generator/index.html) — generate random passwords using Web Crypto.
+- [HTML Formatter](tools/html-formatter/index.html) — apply basic indentation to HTML markup.
 
 ## Run locally
 
-Most tools are static HTML files. Open the relevant `.html` file in a modern browser.
+Open `index.html` in a modern browser, or open an individual tool page. No build step or package installation is required.
+
+## Privacy and security
+
+The tools in this repository are client-side utilities. Review the source code before use, especially before entering sensitive information. Generated passwords are created in the browser and are not transmitted by these pages. Use a trusted password manager to store passwords.
 
 ## Contributing
 
-Issues, bug reports, documentation improvements, and pull requests are welcome. Please:
-1. Describe the problem or proposed improvement.
-2. Keep tools lightweight and accessible.
-3. Avoid adding analytics, trackers, or remote data collection without discussion.
-4. Include clear manual testing steps in pull requests.
+Issues, bug reports, accessibility improvements, documentation, and pull requests are welcome. Keep tools lightweight, explain changes, and include manual testing steps. Do not add analytics, trackers, or remote data collection without discussion.
 
 ## License
 
-This project is released under the MIT License. See [LICENSE](LICENSE).
+MIT License. See [LICENSE](LICENSE).
 
 ## Maintainer
 
