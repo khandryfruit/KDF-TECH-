@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Format, minify, and validate JSON locally in your browser with KDF Tech.">
+  <title>JSON Formatter & Validator — KDF Tech</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #101713; color: #edf5ef; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; }
+    main { width: min(100% - 32px, 1100px); margin: 36px auto; }
+    h1 { margin-bottom: 8px; }
+    p { color: #b8c8bd; }
+    .panel { background: #18231c; border: 1px solid #304337; border-radius: 14px; padding: 18px; }
+    textarea { display: block; width: 100%; min-height: 340px; resize: vertical; padding: 14px; border-radius: 10px; border: 1px solid #40564a; background: #0c120e; color: #e8f4eb; font: 14px/1.55 ui-monospace, monospace; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+    button { border: 0; border-radius: 9px; padding: 11px 16px; background: #b7edc5; color: #102117; font-weight: 650; cursor: pointer; }
+    button.secondary { background: #2b3b30; color: #edf5ef; border: 1px solid #496151; }
+    button:focus-visible, textarea:focus-visible { outline: 3px solid #8bd9a1; outline-offset: 2px; }
+    #status { min-height: 24px; font-weight: 600; }
+    .ok { color: #8de0a5; } .error { color: #ff9c9c; }
+    footer { margin-top: 22px; color: #9eafa4; font-size: 13px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>KDF Tech JSON Formatter</h1>
+  <p>Format, minify, and validate JSON. Processing happens locally in your browser.</p>
+  <section class="panel" aria-label="JSON editor">
+    <label for="jsonInput">JSON input</label>
+    <textarea id="jsonInput" spellcheck="false" placeholder='Paste JSON here, for example: {"name":"KDF Tech","openSource":true}'></textarea>
+    <div class="actions">
+      <button id="formatBtn" type="button">Format JSON</button>
+      <button id="minifyBtn" class="secondary" type="button">Minify JSON</button>
+      <button id="validateBtn" class="secondary" type="button">Validate</button>
+      <button id="copyBtn" class="secondary" type="button">Copy output</button>
+      <button id="clearBtn" class="secondary" type="button">Clear</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </section>
+  <footer>No account required. No data is uploaded by this page. Review the source code before using it with sensitive information.</footer>
+</main>
+<script>
+  const input = document.getElementById('jsonInput');
+  const status = document.getElementById('status');
+  function parse() {
+    try { return JSON.parse(input.value); }
+    catch (error) {
+      status.className = 'error';
+      status.textContent = 'Invalid JSON: ' + error.message;
+      return undefined;
+    }
+  }
+  document.getElementById('formatBtn').addEventListener('click', () => {
+    const value = parse(); if (value !== undefined) {
+      input.value = JSON.stringify(value, null, 2);
+      status.className = 'ok'; status.textContent = 'Valid JSON — formatted successfully.';
+    }
+  });
+  document.getElementById('minifyBtn').addEventListener('click', () => {
+    const value = parse(); if (value !== undefined) {
+      input.value = JSON.stringify(value);
+      status.className = 'ok'; status.textContent = 'Valid JSON — minified successfully.';
+    }
+  });
+  document.getElementById('validateBtn').addEventListener('click', () => {
+    const value = parse(); if (value !== undefined) {
+      status.className = 'ok'; status.textContent = 'Valid JSON.';
+    }
+  });
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    if (!input.value) { status.className = 'error'; status.textContent = 'There is no output to copy.'; return; }
+    try {
+      await navigator.clipboard.writeText(input.value);
+      status.className = 'ok'; status.textContent = 'Copied to clipboard.';
+    } catch {
+      status.className = 'error'; status.textContent = 'Clipboard access was blocked by your browser. Select and copy the text manually.';
+    }
+  });
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    input.value = ''; status.className = ''; status.textContent = '';
+  });
+</script>
+</body>
+</html>
